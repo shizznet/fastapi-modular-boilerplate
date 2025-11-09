@@ -1,0 +1,81 @@
+[tool.poetry]
+name = "club-management-backend"
+version = "0.1.0"
+description = "Club Management backend"
+authors = ["Harshad Pawar <harshad.pawar87@gmail.com>"]
+readme = "README.md"
+packages = [{ include = "src" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.112.1"
+uvicorn = "^0.30.6"
+pydantic = "^2.8.2"
+dynaconf = "^3.2.6"
+alembic = "^1.13.2"
+psycopg2-binary = "^2.9.9"
+sqlalchemy = "^2.0.32"
+asyncpg = "^0.29.0"
+loguru = "^0.7.2"
+jose = "^1.0.0"
+passlib = "^1.7.4"
+python-dotenv = "^1.0.1"
+httpx = "^0.27.0"
+
+[tool.poetry.group.dev.dependencies]
+black = "^24.8.0"
+isort = "^5.13.2"
+mypy = "^1.11.1"
+pylint = "^3.2.6"
+ruff = "^0.6.1"
+pytest = "^8.3.1"
+pytest-asyncio = "^0.23.8"
+behave = "^1.2.6"
+pre-commit = "^4.4.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+exclude = '''
+/(
+    \.git
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+src_paths = ["src"]
+line_length = 88
+known_first_party = ["core", "modules", "api", "utils"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+select = ["E", "F", "I"]
+ignore = ["E501"]  # Ignore line length (Black handles that)
+exclude = ["alembic", "venv", "build"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+exclude = ["alembic"]
+
+[tool.pylint]
+max-line-length = 88
+disable = [
+    "C0114",  # Missing module docstring
+    "C0115",  # Missing class docstring
+    "C0116",  # Missing function docstring
+]
+
+[tool.ruff.per-file-ignores]
+"__init__.py" = ["F401"]  # Allow unused imports in package inits

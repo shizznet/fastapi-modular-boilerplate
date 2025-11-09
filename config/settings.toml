@@ -1,0 +1,106 @@
+# ============================================================
+# Application Configuration
+# ============================================================
+
+[default]
+APP_NAME = "Club Management API"
+LOG_LEVEL = "DEBUG"
+CURRENT_ENV = "development"
+
+# ------------------------------------------------------------
+# Server
+# ------------------------------------------------------------
+HOST = "0.0.0.0"
+PORT = 8000
+RELOAD = true
+
+# ------------------------------------------------------------
+# Database
+# ------------------------------------------------------------
+# Default: Local or Docker-based PostgreSQL (async driver)
+# Values below will be overridden by environment variables if present.
+DBSERVER = "localhost"
+DBPORT = 5432
+DBUSER = "postgres"
+DBPASSWORD = "postgres"
+DBNAME = "club_db"
+
+# Dynaconf will construct the full async URL dynamically in core/config.py
+DATABASE_URL = ""
+
+# ------------------------------------------------------------
+# Security
+# ------------------------------------------------------------
+SECRET_KEY = "changeme-in-prod"
+ACCESS_TOKEN_EXPIRE_MINUTES = 60
+HASH_ALGORITHM = "HS256"
+
+# ------------------------------------------------------------
+# CORS
+# ------------------------------------------------------------
+CORS_ORIGINS = ["*"]
+CORS_ALLOW_CREDENTIALS = true
+CORS_ALLOW_METHODS = ["*"]
+CORS_ALLOW_HEADERS = ["*"]
+
+# ------------------------------------------------------------
+# Logging
+# ------------------------------------------------------------
+LOG_TO_FILE = false
+LOG_FILE_PATH = "logs/app.log"
+LOG_ROTATION = "10 MB"
+LOG_RETENTION = "10 days"
+
+# ------------------------------------------------------------
+# Email / Notifications (placeholder)
+# ------------------------------------------------------------
+EMAIL_FROM = "no-reply@clubmanager.local"
+EMAIL_FROM_NAME = "Club Management"
+EMAIL_BACKEND = "console"  # smtp | console | file
+SMTP_SERVER = ""
+SMTP_PORT = 587
+SMTP_USERNAME = ""
+SMTP_PASSWORD = ""
+SMTP_TLS = true
+
+# ------------------------------------------------------------
+# External Integrations (future)
+# ------------------------------------------------------------
+REDIS_URL = "redis://localhost:6379/0"
+SENTRY_DSN = ""
+
+# ============================================================
+# Production Environment Overrides
+# ============================================================
+[production]
+LOG_LEVEL = "INFO"
+RELOAD = false
+
+# Database connection for production (async driver)
+DBSERVER = "db"
+DBPORT = 5432
+DBUSER = "club_user"
+DBPASSWORD = "strong_password"
+DBNAME = "club_management"
+
+# CORS and Security
+CORS_ORIGINS = ["https://yourdomain.com"]
+SECRET_KEY = "@@read_from_secrets@@"
+
+LOG_TO_FILE = true
+LOG_FILE_PATH = "/var/log/club/app.log"
+
+# ============================================================
+# Staging Environment Overrides
+# ============================================================
+[staging]
+LOG_LEVEL = "DEBUG"
+
+DBSERVER = "staging-db"
+DBPORT = 5432
+DBUSER = "staging_user"
+DBPASSWORD = "staging_pass"
+DBNAME = "club_management_staging"
+
+CORS_ORIGINS = ["https://staging.yourdomain.com"]
+SECRET_KEY = "@@read_from_secrets@@"

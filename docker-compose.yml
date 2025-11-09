@@ -1,0 +1,63 @@
+version: "3.9"
+
+x-env-common: &env_common
+  FASTAPI_ENV: ${FASTAPI_ENV:-development}
+  FASTAPI_LOG_LEVEL: ${FASTAPI_LOG_LEVEL:-debug}
+  PYTHONPATH: /app/src
+  DATABASE_URL: ${DATABASE_URL:-postgresql+asyncpg://postgres:postgres@db:5432/club_db}
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: club_api
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      # Secrets are mounted for local dev; optional in prod
+      - ./config/.secrets.toml:/app/config/.secrets.toml:ro
+    environment:
+      <<: *env_common
+    command: >
+      poetry run uvicorn src.core.server:app
+      --host 0.0.0.0
+      --port 8000
+      --reload
+    restart: always
+
+  db:
+    image: postgres:15-alpine
+    container_name: club_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: club_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+
+# ============================================================
+# Production Secrets Configuration (Optional)
+# ============================================================
+# Uncomment this section when deploying via Docker Swarm or CI/CD
+#
+# secrets:
+#   fastapi_secrets:
+#     file: ./config/.secrets.toml
+#
+# services:
+#   api:
+#     secrets:
+#       - fastapi_secrets
+#     environment:
+#       <<: *env_common
+#       FASTAPI_ENV: production
